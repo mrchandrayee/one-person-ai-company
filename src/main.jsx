@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Activity, Bot, BrainCircuit, BriefcaseBusiness, Building2, ChartNoAxesCombined, Check, ChevronDown, CircleHelp, Command, FileText, Gauge, Headphones, LayoutDashboard, MessageSquare, Plus, Search, Settings, ShoppingBag, Sparkles, Target, TrendingUp, Users, Workflow, Zap, Menu, Bell, X, Play, Pause, MoreHorizontal, ArrowUpRight, Clock3, Send, Mic, Link2, Database, Globe, CalendarDays, CheckCircle2 } from 'lucide-react';
+import { Activity, Bot, BrainCircuit, BriefcaseBusiness, Building2, ChartNoAxesCombined, Check, ChevronDown, CircleHelp, Command, FileText, Gauge, Headphones, LayoutDashboard, MessageSquare, Moon, Plus, Search, Settings, ShoppingBag, Sparkles, Sun, Target, TrendingUp, Users, Workflow, Zap, Menu, Bell, X, Play, Pause, MoreHorizontal, ArrowUpRight, Clock3, Send, Mic, Link2, Database, Globe, CalendarDays, CheckCircle2 } from 'lucide-react';
 import './style.css';
 
 const nav = [
@@ -39,7 +39,8 @@ const initialTasks = [
   {name:'Summarize competitor trends',agent:'Trend Scout',status:'Done',time:'18 min ago'},
 ];
 function App(){
- const [active,setActive]=useState('Overview'); const [tasks,setTasks]=useState(initialTasks); const [query,setQuery]=useState(''); const [notice,setNotice]=useState(''); const [running,setRunning]=useState(true); const [showAll,setShowAll]=useState(false); const [mobileNav,setMobileNav]=useState(false); const [modal,setModal]=useState('');
+ const [active,setActive]=useState('Overview'); const [tasks,setTasks]=useState(initialTasks); const [query,setQuery]=useState(''); const [notice,setNotice]=useState(''); const [running,setRunning]=useState(true); const [showAll,setShowAll]=useState(false); const [mobileNav,setMobileNav]=useState(false); const [modal,setModal]=useState(''); const [darkMode,setDarkMode]=useState(true);
+ useEffect(()=>{document.documentElement.classList.toggle('light',!darkMode);},[darkMode]);
  const filtered=useMemo(()=>agents.filter(a=>a.join(' ').toLowerCase().includes(query.toLowerCase())),[query]);
  const notify=(s)=>{setNotice(s);setTimeout(()=>setNotice(''),2600)};
  const addTask=()=>{setTasks([{name:'Run growth opportunity scan',agent:'Growth Agent',status:'Queued',time:'Just now'},...tasks]);notify('New task added to the agent queue')};
@@ -53,7 +54,7 @@ function App(){
    <div className="sidebar-bottom"><div className="usage-card"><div className="usage-top"><span>Agent capacity</span><b>56 / 60</b></div><div className="progress"><i style={{width:'93%'}}/></div><small>93% of your agents are configured</small></div><button className="nav-item" onClick={()=>setActive('Settings')}><Settings size={17}/>Settings</button><div className="profile"><div className="avatar">CR</div><div><b>Company Owner</b><small>Admin workspace</small></div><MoreHorizontal size={17}/></div></div>
   </aside>
   <main className="main">
-   <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileNav(!mobileNav)}><Menu/></button><div className="crumb">Workspace <span>/</span> <b>{pageTitle}</b></div><div className="top-actions"><div className="system-pill"><i/> All systems operational</div><button className="icon-btn" onClick={()=>notify('You are all caught up')}><Bell size={17}/><i className="dot"/></button><div className="top-avatar">CR</div></div></header>
+   <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileNav(!mobileNav)}><Menu/></button><div className="crumb">Workspace <span>/</span> <b>{pageTitle}</b></div><div className="top-actions"><div className="system-pill"><i/> All systems operational</div><button className="theme-toggle" onClick={()=>setDarkMode(prev=>!prev)}>{darkMode?<Sun size={15}/>:<Moon size={15}/>}{darkMode?'Light':'Dark'}</button><button className="icon-btn" onClick={()=>notify('You are all caught up')}><Bell size={17}/><i className="dot"/></button><div className="top-avatar">CR</div></div></header>
    <div className="content">
     <div className="page-heading"><div><div className="eyebrow"><span className="live-dot"/> YOUR BUSINESS, ON AUTOPILOT</div><h1>{pageTitle}</h1><p>{active==='Overview'?'One command center. 56 specialized agents. Your business keeps moving.':`Manage ${active.toLowerCase()} workflows from one connected workspace.`}</p></div><div className="heading-actions"><button className="btn secondary" onClick={()=>setModal('activity')}><Activity size={15}/> Activity log</button><button className="btn primary" onClick={addTask}><Plus size={16}/> New task</button></div></div>
     {active==='Overview'?<>
